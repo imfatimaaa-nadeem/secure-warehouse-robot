@@ -1,0 +1,9 @@
+# secrets
+sentinel_secret.h
+wifi_config.h
+
+# PlatformIO / editor / Python
+.pio/
+.vscode/
+__pycache__/
+*.bin

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL | Admin Control Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SENTINEL</h2>
+                <span>WAREHOUSE SECURITY</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+        <a href="#overview" class="nav-item active">◈ &nbsp; Overview</a>
+        <a href="#camera" class="nav-item">▣ &nbsp; Robot Camera</a>
+        <a href="#controls" class="nav-item">◉ &nbsp; Robot Control</a>
+        <a href="#security" class="nav-item">◆ &nbsp; Security Monitor</a>
+        <a href="#logs" class="nav-item">▤ &nbsp; Activity Logs</a>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin dashboard</span>
+                </div>
+                <span class="online-dot" id="sessionDot"></span>
+            </div>
+            <span class="version">SENTINEL v1.0.0</span>
+        </div>
+    </aside>
+
+    <main class="main" id="overview">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Admin Overview</div>
+                <h1>Control Center</h1>
+                <p>Monitor, secure and operate your autonomous warehouse robot.</p>
+            </div>
+
+            <div class="top-status" id="sessionStatus">
+                <span class="online-dot"></span>
+                ADMIN DASHBOARD
+            </div>
+        </header>
+
+        <!-- CONNECTION AND SYSTEM STATUS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>ADMIN ESP32</span>
+                <h2 id="adminStatus" class="yellow">NOT CONNECTED</h2>
+                <small id="adminDetail">Waiting for hardware integration</small>
+            </div>
+
+            <div class="stat-card">
+                <span>ROBOT GATEWAY</span>
+                <h2 id="gatewayStatus" class="yellow">NOT CONNECTED</h2>
+                <small id="gatewayDetail">Waiting for gateway connection</small>
+            </div>
+
+            <div class="stat-card">
+                <span>ROBOT OPERATION</span>
+                <h2 id="robotStatus">STANDBY</h2>
+                <small id="modeDetail">No active operation</small>
+            </div>
+
+            <div class="stat-card">
+                <span>SECURITY ALERTS</span>
+                <h2 id="alertCount">00</h2>
+                <small>Recorded security events</small>
+            </div>
+
+        </section>
+
+        <!-- CAMERA AND ROBOT CONTROL -->
+
+        <section class="content-grid">
+
+            <div class="panel camera-panel" id="camera">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Live Robot Camera</h3>
+                        <p>Visual monitoring from the robot gateway</p>
+                    </div>
+                    <span class="tag" id="cameraStatus">CAMERA TEST</span>
+                </div>
+
+                <div class="camera-frame">
+
+                                    <img
+                                    id="robotCamera"
+                                    src="http://192.168.10.1:8081/camera"
+                                    alt="Sentinel Robot Camera"
+                                    />
+
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <div class="camera-symbol">▣</div>
+                        <strong>Waiting for camera feed</strong>
+                        <span>Connect to the robot network to test the stream.</span>
+                    </div>
+
+                    <div class="camera-overlay">
+                        <span><span class="record-dot"></span> LIVE FEED</span>
+                        <span id="cameraTime">--:--:--</span>
+                    </div>
+
+                </div>
+
+                <div class="camera-footer">
+                    <span>Source: ELEGOO ESP32 Camera</span>
+                    <div>
+                        <button class="secondary-btn" id="toggleCamera">Camera Off</button>
+                        <button class="secondary-btn" id="refreshCamera">Refresh Feed</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel control-panel" id="controls">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Robot Command Center</h3>
+                        <p>Autonomous and manual operation</p>
+                    </div>
+                    <span class="tag">ADMIN MODE</span>
+                </div>
+
+                <!-- AUTONOMOUS MODE -->
+
+                <div class="operation-section">
+                    <div class="section-label">AUTONOMOUS OPERATION</div>
+
+                    <div class="mode-card">
+                        <div>
+                            <strong>Line Following</strong>
+                            <span>Follow the detected path automatically</span>
+                        </div>
+
+                        <button class="mode-btn" id="lineFollowBtn">
+                            START
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MANUAL MODE -->
+
+                <div class="operation-section">
+                    <div class="section-label">MANUAL MOVEMENT</div>
+
+                    <div class="manual-heading">
+                        <span>Directional Control</span>
+                        <span id="directionText">Robot Idle</span>
+                    </div>
+
+                    <div class="movement">
+
+                        <button class="move-btn empty" disabled></button>
+
+                        <button class="move-btn" data-command="FORWARD">▲</button>
+
+                        <button class="move-btn empty" disabled></button>
+
+                        <button class="move-btn" data-command="LEFT">◀</button>
+
+                        <button class="move-btn stop" id="stopBtn">■</button>
+
+                        <button class="move-btn" data-command="RIGHT">▶</button>
+
+                        <button class="move-btn empty" disabled></button>
+
+                        <button class="move-btn" data-command="BACKWARD">▼</button>
+
+                        <button class="move-btn empty" disabled></button>
+
+                    </div>
+
+                    <div class="speed-control">
+                        <div>
+                            <span>Movement Speed</span>
+                            <strong id="speedValue">50%</strong>
+                        </div>
+                        <input type="range" id="speedSlider"
+                               min="0" max="100" value="50">
+                    </div>
+
+                </div>
+
+                <!-- EMERGENCY STOP -->
+
+                <button class="emergency-btn" id="emergencyStop">
+                    ■ &nbsp; EMERGENCY STOP
+                </button>
+
+                <div class="control-footer">
+                    <span id="controlModeLabel">DEMO MODE — HARDWARE NOT CONNECTED</span>
+                    <button id="resetBtn">Reset</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY OVERVIEW -->
+
+        <section class="panel security-panel" id="security">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Security Overview</h3>
+                    <p>Admin authorization and gateway protection</p>
+                </div>
+                <span class="shield">◆</span>
+            </div>
+
+            <div class="security-status">
+                <div class="security-check">✓</div>
+                <div>
+                    <strong>Admin Dashboard</strong>
+                    <span id="securitySummary">Waiting for Admin ESP32 status</span>
+                </div>
+            </div>
+
+            <div class="security-grid">
+
+                <div class="security-row">
+                    <span>Admin ESP32</span>
+                    <span class="yellow" id="securityAdmin">NOT CONNECTED</span>
+                </div>
+
+                <div class="security-row">
+                    <span>Robot Gateway</span>
+                    <span class="yellow" id="securityGateway">NOT CONNECTED</span>
+                </div>
+
+                <div class="security-row">
+                    <span>HMAC validation</span>
+                    <span class="yellow" id="securityHmac">UNKNOWN</span>
+                </div>
+
+                <div class="security-row">
+                    <span>Replay protection</span>
+                    <span class="yellow" id="securityReplay">UNKNOWN</span>
+                </div>
+
+                <div class="security-row">
+                    <span>Rejected commands (alarms)</span>
+                    <span class="green" id="securityAlarms">0</span>
+                </div>
+
+            </div>
+
+            <div class="security-note">
+                <strong>Zero-Trust Gateway</strong>
+                <p>Every robot command will be authenticated by the Admin ESP32 and verified by the robot camera gateway before being forwarded to the UNO controller.</p>
+            </div>
+
+        </section>
+
+        <!-- ACTIVITY LOGS -->
+
+        <section class="panel logs-panel" id="logs">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Activity Log</h3>
+                    <p>Robot instructions, network events and security activity</p>
+                </div>
+                <button class="clear-btn" id="clearLogs">Clear logs</button>
+            </div>
+
+            <div class="log-header">
+                <span>TIME</span>
+                <span>EVENT</span>
+                <span>STATUS</span>
+            </div>
+
+            <div id="logContainer"></div>
+
+        </section>
+
+        <footer>
+            SENTINEL SECURITY SYSTEM
+            <span>•</span>
+            ADMINISTRATOR DASHBOARD
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

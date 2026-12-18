@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL | Attacker Console</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+            <h1>SENTINEL <span>ATTACK CONSOLE</span></h1>
+            <p>WIRELESS SECURITY TESTING ENVIRONMENT</p>
+        </div>
+    </div>
+    <span class="lab-tag">● LAB SIMULATION</span>
+</header>
+
+<main class="container">
+    <section class="intro">
+        <p class="eyebrow">PENETRATION TESTING / 001</p>
+        <h2>Attacker Control Panel</h2>
+        <p>Monitor device connectivity and test unauthorized access to the Sentinel system.</p>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">01</span>
+                <h3>Test Device</h3>
+            </div>
+            <button id="refreshAll" class="secondary-btn">CHECK DEVICE</button>
+        </div>
+
+        <div class="device-grid">
+            <article class="device-card">
+                <div class="device-icon">⌁</div>
+                <h4>Untrusted ESP32</h4>
+                <p>Knows the robot Wi-Fi, not the HMAC key</p>
+                <strong id="attackerStatus" class="status unknown">CHECKING...</strong>
+                <small id="attackerDetail">Waiting for response</small>
+            </article>
+
+            <article class="device-card">
+                <div class="device-icon">◈</div>
+                <h4>Robot Wi-Fi</h4>
+                <p>Joined by the untrusted device</p>
+                <strong id="robotWifiStatus" class="status unknown">UNKNOWN</strong>
+                <small id="robotWifiDetail">-</small>
+            </article>
+
+            <article class="device-card">
+                <div class="device-icon">▣</div>
+                <h4>HMAC key</h4>
+                <p>Shared only by Admin and gateway</p>
+                <strong class="status offline">NOT AVAILABLE</strong>
+                <small>Threat model assumption</small>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">02</span>
+                <h3>Test Scenarios — Robot Command Port</h3>
+            </div>
+            <span class="tag red">EXPECTED: REJECTED</span>
+        </div>
+
+        <p class="description">
+            Each test opens the robot's command port (TCP 100) from the untrusted
+            device and sends one message. The Sentinel gateway should reject it,
+            keep the robot still and raise an alarm on the Admin dashboard.
+        </p>
+
+        <div class="attack-grid">
+            <button class="attack-btn full" data-scenario="unsigned">T1 · UNSIGNED COMMAND</button>
+            <button class="attack-btn full" data-scenario="wrong_key">T2 · WRONG KEY</button>
+            <button class="attack-btn full" data-scenario="forged_mac">T3 · FORGED MAC</button>
+            <button class="attack-btn full" data-scenario="tampered">T4 · TAMPERED FRAME</button>
+            <button class="attack-btn full" data-scenario="replay">T5 · REPLAYED FRAME</button>
+        </div>
+
+        <label for="capturedFrame">Captured Admin frame (for T4 / T5) — copy one
+            <code>SEN1|...</code> line from the Admin ESP32 serial log</label>
+        <input id="capturedFrame" type="text" placeholder="SEN1|5507|{&quot;N&quot;:100}|9f3c...">
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">03</span>
+                <h3>Test Response</h3>
+            </div>
+            <span class="tag">LIVE OUTPUT</span>
+        </div>
+
+        <div class="response-grid">
+            <div><small>GATEWAY VERDICT</small><strong id="httpStatus">---</strong></div>
+            <div><small>TEST RESULT</small><strong id="testResult">WAITING</strong></div>
+            <div><small>LAST TEST</small><strong id="lastTarget">NONE</strong></div>
+        </div>
+        <pre id="responseOutput">Waiting for a connection test...</pre>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">04</span>
+                <h3>Activity Log</h3>
+            </div>
+            <button id="clearLogs" class="clear-btn">CLEAR LOGS</button>
+        </div>
+        <div id="logContainer" class="logs">
+            <p class="empty-log">No activity recorded yet.</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>SENTINEL SECURITY RESEARCH PROJECT</span>
+        <span>ATTACK SIMULATOR v2.0</span>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
