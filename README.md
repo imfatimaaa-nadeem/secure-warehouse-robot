@@ -4,6 +4,12 @@ A warehouse robot that only moves when a command is signed by its operator. It i
 
 In testing, all 5 attacks from a separate ESP32 on the robot's own Wi-Fi were blocked, and the verifier passed 11 of 11 bench cases. See [docs/test-results.md](docs/test-results.md).
 
+## Demo
+
+![The robot drives on signed commands, then blocks an attack](demo/demo.gif)
+
+[Watch the full 2-minute demo](demo/full-demo.mp4): the dashboard, driving, the live camera, the signed command log and the attacks. Both videos are edited from several recordings and have no sound.
+
 ![An OLED showing a blocked attack](docs/images/alarm.jpg)
 
 ## How it works
